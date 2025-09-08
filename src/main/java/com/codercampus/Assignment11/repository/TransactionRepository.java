@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 
@@ -22,6 +23,13 @@ public class TransactionRepository {
 	public List<Transaction> findAll () {
 		return transactions;
 	}
+
+    public Transaction findById (Long Id) {
+        Optional<Transaction> transactionOpt = transactions.stream()
+                                                           .filter(transaction -> transaction.getId().equals(Id))
+                                                           .findFirst();
+        return transactionOpt.orElse(null);
+    }
 
 	/*
 	 * To populate the transactions list with previously "serialized" data from the transactions.txt file

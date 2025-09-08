@@ -13,8 +13,19 @@ public class Transaction implements Serializable {
 	private LocalDateTime date;
 	private BigDecimal amount;
 	private String type;
-	
-	public Long getId() {
+
+    public Transaction() {}
+
+    public Transaction(Long id, String retailer, String description, LocalDateTime date, BigDecimal amount, String type) {
+        this.id = id;
+        this.retailer = retailer;
+        this.description = description;
+        this.date = date;
+        this.amount = amount;
+        this.type = type;
+    }
+
+    public Long getId() {
 		return id;
 	}
 	public void setId(Long id) {
