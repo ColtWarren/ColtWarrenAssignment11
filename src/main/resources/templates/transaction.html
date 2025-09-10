@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction Details</title>
+    <link rel="stylesheet" href="/css/transactions.css"/>
+</head>
+<body>
+<div th:if="${transaction}">
+    <h2>Transaction Details</h2>
+
+    <table>
+        <tr>
+            <th>Transactions ID:</th>
+            <td th:text="${transaction.id}">ID</td>
+            <td th:text="${transaction.type}">Type</td>
+        </tr>
+        <tr>
+            <th>Date</th>
+            <td th:text="${#temporals.format(transaction.date, 'yyyy-MM-dd HH:mm:ss')}">Date</td>
+        </tr>
+        <tr th:if="${transaction.type == 'C'}">
+            <th>Amount</th>
+            <td th:text="${#numbers.formatDecimal(transaction.amount, 1, 2)}">Amount</td>
+        </tr>
+        <tr th:if="${transaction.type == 'D'}">
+            <th>Amount</th>
+            <td th:text="'-' + ${#numbers.formatDecimal(transaction.amount, 1, 2)}">Amount</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td th:text="${transaction.description}">Description</td>
+        </tr>
+    </table>
+
+    <br/>
+    <a href="/transactions">Back</a>
+</div>
+
+<div th:unless="${transaction}">
+    <h2>Transaction Not Found</h2>
+    <p>The requested transaction could not be found.</p>
+    <a href="/transactions">Back to All Transactions</a>
+</div>
+</body>
+</html>
