@@ -23,10 +23,10 @@
         <td th:text="${#temporals.format(transaction.date, 'yyyy-MM-dd HH:mm:ss')}">Date</td>
         <td th:text="${transaction.retailer}">Retailer</td>
         <td th:if="${transaction.type == 'C'}"
-            th:text="${#numbers.formatDecimal(transaction.amount, 1, 2)}">Funds In</td>
+            th:text="${'$' + #numbers.formatDecimal(transaction.amount, 1, 2)}">Funds In</td>
         <td th:unless="${transaction.type == 'C'}"></td>
         <td th:if="${transaction.type == 'D'}"
-            th:text="${#numbers.formatDecimal(transaction.amount, 1, 2)}">Funds Out</td>
+            th:text="${'$' + #numbers.formatDecimal(transaction.amount, 1, 2)}">Funds Out</td>
         <td th:unless="${transaction.type == 'D'}"></td>
     </tr>
 </table>

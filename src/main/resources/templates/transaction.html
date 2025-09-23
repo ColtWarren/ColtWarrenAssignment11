@@ -7,40 +7,26 @@
 </head>
 <body>
 <div th:if="${transaction}">
-    <h2>Transaction Details</h2>
 
-    <table>
-        <tr>
-            <th>Transactions ID:</th>
-            <td th:text="${transaction.id}">ID</td>
-            <td th:text="${transaction.type}">Type</td>
-        </tr>
-        <tr>
-            <th>Date</th>
-            <td th:text="${#temporals.format(transaction.date, 'yyyy-MM-dd HH:mm:ss')}">Date</td>
-        </tr>
-        <tr th:if="${transaction.type == 'C'}">
-            <th>Amount</th>
-            <td th:text="${#numbers.formatDecimal(transaction.amount, 1, 2)}">Amount</td>
-        </tr>
-        <tr th:if="${transaction.type == 'D'}">
-            <th>Amount</th>
-            <td th:text="'-' + ${#numbers.formatDecimal(transaction.amount, 1, 2)}">Amount</td>
-        </tr>
-        <tr>
-            <th>Description</th>
-            <td th:text="${transaction.description}">Description</td>
-        </tr>
-    </table>
+    <h2><p><strong>Transaction ID:</strong> <span th:text="${transaction.id}">ID</span>
+        (<span th:text="${transaction.type == 'C' ? 'Credit' : 'Debit'}">Type</span>)</p></h2>
+
+    <p><strong>Date:</strong> <span
+            th:text="${#temporals.format(transaction.date, 'yyyy-MM-dd') + 'T' + #temporals.format(transaction.date, 'HH:mm:ss')}">Date</span>
+    </p>
+
+    <p><strong>Amount:</strong> $<span th:text="${#numbers.formatDecimal(transaction.amount, 1, 2)}">Amount</span></p>
+
+    <p><strong>Description:</strong> <span th:text="${transaction.description}">Description</span></p>
 
     <br/>
-    <a href="/transactions">Back</a>
+    <a href="/transactions">back</a>
 </div>
 
 <div th:unless="${transaction}">
     <h2>Transaction Not Found</h2>
     <p>The requested transaction could not be found.</p>
-    <a href="/transactions">Back to All Transactions</a>
+    <a href="/transactions">back</a>
 </div>
 </body>
 </html>
