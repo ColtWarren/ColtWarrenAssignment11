@@ -15,7 +15,7 @@
             th:text="${#temporals.format(transaction.date, 'yyyy-MM-dd') + 'T' + #temporals.format(transaction.date, 'HH:mm:ss')}">Date</span>
     </p>
 
-    <p><strong>Amount:</strong> $<span th:text="${#numbers.formatDecimal(transaction.amount, 1, 2)}">Amount</span></p>
+    <p><strong>Amount: </strong> -<span th:text="${#numbers.formatDecimal(transaction.amount, 1, 2)}">Amount</span></p>
 
     <p><strong>Description:</strong> <span th:text="${transaction.description}">Description</span></p>
 
